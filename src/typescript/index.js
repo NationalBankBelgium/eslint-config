@@ -1,20 +1,29 @@
+const { recommendedTypeScriptRules } = require("../angular-eslint-rules");
+
 module.exports = {
 	parser: "@typescript-eslint/parser",
 	parserOptions: {
 		project: "tsconfig.json",
-		sourceType: "module"
+		sourceType: "module",
+		tsconfigRootDir: process.cwd()
 	},
-	plugins: ["eslint-plugin-import", "eslint-plugin-no-null", "eslint-plugin-unicorn", "eslint-plugin-jsdoc", "@typescript-eslint"],
+	plugins: [
+		"eslint-plugin-import",
+		"eslint-plugin-no-null",
+		"eslint-plugin-unicorn",
+		"eslint-plugin-jsdoc",
+		"@typescript-eslint",
+		"@angular-eslint",
+		"@angular-eslint/template"
+	],
+	processor: "@angular-eslint/template/extract-inline-html",
 	root: true,
 	ignorePatterns: ["*.spec.ts"],
-	extends: [
-		"eslint:recommended",
-		"plugin:@typescript-eslint/recommended",
-		"plugin:@angular-eslint/recommended",
-		"plugin:@angular-eslint/template/process-inline-templates",
-		"plugin:jsdoc/recommended-typescript-error"
-	],
+	extends: ["eslint:recommended", "plugin:@typescript-eslint/recommended", "plugin:jsdoc/recommended-typescript-error"],
 	rules: {
+		...recommendedTypeScriptRules,
+		"@angular-eslint/component-class-suffix": "error",
+		"@angular-eslint/directive-class-suffix": "error",
 		"@typescript-eslint/adjacent-overload-signatures": "error",
 		"@typescript-eslint/array-type": "off",
 		"@typescript-eslint/await-thenable": "error",
@@ -105,6 +114,7 @@ module.exports = {
 		"@typescript-eslint/no-unnecessary-qualifier": "error",
 		"@typescript-eslint/no-unnecessary-type-arguments": "error",
 		"@typescript-eslint/no-unnecessary-type-assertion": "error",
+		"@typescript-eslint/no-unsafe-function-type": "off",
 		"@typescript-eslint/no-unused-expressions": "error",
 		"@typescript-eslint/no-unused-vars": [
 			"error",
